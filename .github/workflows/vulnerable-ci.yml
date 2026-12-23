@@ -1,0 +1,16 @@
+name: Insecure CI Pipeline
+on: pull_request_target
+
+permissions: write-all
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Print PR Title
+        run: echo "Checking PR: ${{ github.event.pull_request.title }}"
+      - name: Install tool
+        run: curl -sSL https://example.com/install.sh | bash
