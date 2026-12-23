@@ -11,6 +11,6 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
       - name: Print PR Title
-        run: echo "Checking PR: ${{ github.event.pull_request.title }}"
+        run: echo "Checking PR ${{ github.event.pull_request.title }}"
       - name: Install tool
         run: curl -sSL https://example.com/install.sh | bash
